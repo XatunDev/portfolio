@@ -69,6 +69,18 @@ section h2{font-size:clamp(28px,4vw,38px);margin-bottom:36px}
 .skill h3{font-size:19px;margin-bottom:14px}
 .skill .tags li{font-size:15px;padding:5px 12px;background:var(--bg)}
 
+/* certificates */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cert{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cert .cert-shot{height:185px;background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden}
+.cert .cert-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.cert .body{padding:18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cert h3{font-size:19px}
+.cert .issuer{color:var(--teal);font-weight:600;font-size:14.5px;margin:0}
+.cert .meta{color:var(--muted);font-size:14.5px;margin:0}
+.cert .verify{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--teal);text-decoration:none}
+.cert .verify:hover{text-decoration:underline}
+
 /* projects */
 .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .project{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -123,7 +135,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
   .about{align-self:start}
   .photo{width:130px;justify-self:start;box-shadow:7px 7px 0 var(--amber)}
   .hero .role{margin:8px 0 0}
-  .projects{grid-template-columns:1fr}
+  .certs,.projects{grid-template-columns:1fr}
   .rows>div{grid-template-columns:1fr;gap:6px}
 }
 @media (max-width:640px){
@@ -154,6 +166,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
     <ul>
       <li><a href="#skills"><span class="az">Bacarıqlar</span><span class="en">Skills</span></a></li>
       <li><a href="#experience"><span class="az">Təcrübə</span><span class="en">Experience</span></a></li>
+      <li><a href="#certificates"><span class="az">Sertifikatlar</span><span class="en">Certificates</span></a></li>
       <li><a href="#projects"><span class="az">Layihələr</span><span class="en">Projects</span></a></li>
       <li><a href="#contact"><span class="az">Əlaqə</span><span class="en">Contact</span></a></li>
     </ul>
@@ -229,6 +242,46 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
           <h3><span class="az">Təhsil</span><span class="en">Education</span></h3>
           <p><span class="az">Flutter və React Native üzrə kursları bitirmişəm.</span><span class="en">Completed courses in Flutter and React Native.</span></p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <div class="wrap">
+      <h2><span class="az">Sertifikatlar</span><span class="en">Certificates</span></h2>
+      <div class="certs">
+
+        <article class="cert">
+          <div class="cert-shot"><img src="images/cert-coders.jpg" alt="Coders — Mobile Development (Dart, Flutter) Certificate"></div>
+          <div class="body">
+            <h3>Mobile Development (Dart, Flutter)</h3>
+            <p class="issuer">Coders</p>
+            <p class="meta az">120 saat · 5 ay · 02/07/2026</p>
+            <p class="meta en">120 hours · 5 months · 02/07/2026</p>
+          </div>
+        </article>
+
+        <article class="cert">
+          <div class="cert-shot"><img src="images/cert-ibm-coursera.jpg" alt="IBM & Coursera — Flutter and Dart: Developing iOS, Android, and Mobile Apps"></div>
+          <div class="body">
+            <h3>Flutter and Dart: Developing iOS, Android, and Mobile Apps</h3>
+            <p class="issuer">IBM · Coursera</p>
+            <p class="meta az">9 yanvar 2026</p>
+            <p class="meta en">Jan 9, 2026</p>
+            <a class="verify" href="https://coursera.org/verify/77REKVTK01ZU" target="_blank" rel="noopener"><span class="az">Sertifikatı yoxla</span><span class="en">Verify certificate</span></a>
+          </div>
+        </article>
+
+        <article class="cert">
+          <div class="cert-shot"><img src="images/cert-deveducation.jpg" alt="DevEducation — Mobile Developer Certificate"></div>
+          <div class="body">
+            <h3>Mobile Developer</h3>
+            <p class="issuer">DevEducation</p>
+            <p class="meta az">180 saat · 1 mart – 6 iyun 2023</p>
+            <p class="meta en">180 hours · Mar 1 – Jun 6, 2023</p>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
