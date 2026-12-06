@@ -101,6 +101,17 @@ form button{justify-self:start;cursor:pointer}
 .links{display:flex;gap:24px;margin-top:32px;font-weight:600}
 footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
 
+/* modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(13,22,32,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:16px;max-width:580px;width:100%;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.modal-head h3{font-size:22px}
+.modal-close{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 10px;font:600 15px var(--body);cursor:pointer}
+.modal-close:hover{border-color:var(--teal);color:var(--teal)}
+.modal p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+.tree{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);overflow-x:auto;margin:0}
+
 /* responsive */
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:auto 1fr;grid-template-areas:"photo who" "about about";column-gap:22px;row-gap:24px}
@@ -227,12 +238,12 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
           <a class="shot" href="https://github.com/XatunDev/Paygenix" target="_blank" rel="noopener"><img src="images/Gemini_Generated_Image_qwo2jeqwo2jeqwo2.jpg" alt="Paygenix"></a>
           <div class="body">
             <h3>Paygenix</h3>
-            <p class="az">Kartlar, köçürmələr, QR ödənişlər, bildirişlər və KYC/PIN axınlarını əhatə edən ödəniş və maliyyə mobil tətbiqi.Local storage və Clean Architecture əsasında qurulub.</p>
+            <p class="az">Kartlar, köçürmələr, QR ödənişlər, bildirişlər və KYC/PIN axınlarını əhatə edən ödəniş və maliyyə mobil tətbiqi. Local storage və Clean Architecture əsasında qurulub.</p>
             <p class="en">A finance app with cards, transfers, QR payments, and security/KYC flows, built with local storage and Clean Architecture.</p>
-          <ul class="tags"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>Cubit</li><li>Clean Architecture</li><li>Local storage</li></ul>
+            <ul class="tags"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>Cubit</li><li>Clean Architecture</li><li>Local storage</li></ul>
             <div class="btns">
               <a class="btn sm" href="https://github.com/XatunDev/Paygenix/releases/download/v1.0.0/app-release.apk" download><span class="az">APK yüklə</span><span class="en">Download APK</span></a>
-              <a class="btn sm alt" href="https://github.com/XatunDev/Paygenix" target="_blank" rel="noopener"><span class="az">Kod</span><span class="en">Code</span></a>
+              <button type="button" class="btn sm alt" data-arch="paygenix"><span class="az">Arxitektura</span><span class="en">Architecture</span></button>
             </div>
           </div>
         </article>
@@ -243,10 +254,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
             <h3>TalkMart</h3>
             <p class="az">Xidmətləri video ilə kəşf etməyə, ustalar/provayderlərlə əlaqə saxlamağa və video paylaşmağa imkan verən mobil tətbiq.</p>
             <p class="en">A mobile app for discovering services via video, connecting with providers, and sharing service videos.</p>
-  <ul class="tags"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>Cubit</li><li>REST API</li></ul>
+            <ul class="tags"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>Cubit</li><li>REST API</li></ul>
             <div class="btns">
               <a class="btn sm" href="https://github.com/XatunDev/talk-mart/releases/download/v1.0.0/app-release-11.apk" download><span class="az">APK yüklə</span><span class="en">Download APK</span></a>
-              <a class="btn sm alt" href="https://github.com/XatunDev/talk-mart" target="_blank" rel="noopener"><span class="az">Kod</span><span class="en">Code</span></a>
+              <button type="button" class="btn sm alt" data-arch="talkmart"><span class="az">Arxitektura</span><span class="en">Architecture</span></button>
             </div>
           </div>
         </article>
@@ -294,6 +305,17 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
 
 <footer><div class="wrap">&copy; 2026 Xatun Abdullayeva</div></footer>
 
+<div class="modal-backdrop" id="archModal" role="dialog" aria-modal="true" aria-labelledby="archTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="archTitle">Layihə Arxitekturası</h3>
+      <button type="button" class="modal-close" id="archClose" aria-label="Bağla">✕</button>
+    </div>
+    <p id="archNote"></p>
+    <pre class="tree" id="archTree"></pre>
+  </div>
+</div>
+
 <script>
 (function(){
   var title="Xatun Abdullayeva | Mobile Developer (Flutter, React Native)";
@@ -310,6 +332,75 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
   setLang(l==="en"?"en":"az");
   document.querySelectorAll(".lang button").forEach(function(b){
     b.addEventListener("click",function(){setLang(b.getAttribute("data-set"))});
+  });
+
+  var archData={
+    paygenix:{
+      title:"Paygenix — Architecture",
+      az:"Mənbə kodu məxfidir (private repo). Tətbiqin qovluq və arxitektura strukturu:",
+      en:"Source code is private. Folder and architecture structure of the app:",
+      tree:[
+        "assets/",
+        "├── fonts/",
+        "├── icons/",
+        "├── images/png/",
+        "└── languages/",
+        "lib/",
+        "├── core/          # constants, dio, enums, extensions, helpers, localization, locator, services, themes",
+        "├── cubits/        # BLoC / Cubit state management",
+        "├── data/          # models, data sources və repositories",
+        "├── presentation/  # Ekranlar (Onboarding, Cards, Transfer, KYC, PIN) və widget-lər",
+        "├── app.dart",
+        "└── main.dart"
+      ].join("\n")
+    },
+    talkmart:{
+      title:"TalkMart — Architecture",
+      az:"Mənbə kodu məxfidir (private repo). Tətbiqin qovluq və arxitektura strukturu:",
+      en:"Source code is private. Folder and architecture structure of the app:",
+      tree:[
+        "assets/",
+        "├── fonts/roboto/",
+        "├── icons/",
+        "├── images/png/",
+        "└── languages/",
+        "lib/",
+        "├── core/          # constants, dio, enums, extensions, helpers, localization və s.",
+        "├── cubits/        # BLoC / Cubit state management",
+        "├── data/          # model, API servisləri və repozitoriyalar",
+        "├── presentation/  # User & Provider axınları, video lent, axtarış və widget-lər",
+        "├── app.dart",
+        "└── main.dart"
+      ].join("\n")
+    }
+  };
+
+  var modal=document.getElementById("archModal");
+  var archTitle=document.getElementById("archTitle");
+  var archNote=document.getElementById("archNote");
+  var archTree=document.getElementById("archTree");
+
+  document.querySelectorAll("[data-arch]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var key=btn.getAttribute("data-arch");
+      var item=archData[key];
+      if(!item)return;
+      var curLang=document.documentElement.lang==="en"?"en":"az";
+      archTitle.textContent=item.title;
+      archNote.textContent=item[curLang];
+      archTree.textContent=item.tree;
+      modal.classList.add("open");
+    });
+  });
+
+  document.getElementById("archClose").addEventListener("click",function(){
+    modal.classList.remove("open");
+  });
+  modal.addEventListener("click",function(e){
+    if(e.target===modal)modal.classList.remove("open");
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape")modal.classList.remove("open");
   });
 })();
 </script>
