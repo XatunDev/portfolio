@@ -82,7 +82,7 @@ section h2{font-size:clamp(28px,4vw,38px);margin-bottom:36px}
 .cert .verify:hover{text-decoration:underline}
 
 /* projects */
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .project{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .project .shot{
   display:block;
@@ -108,6 +108,23 @@ section h2{font-size:clamp(28px,4vw,38px);margin-bottom:36px}
 .tags li{font-size:13.5px;font-weight:500;border:1px solid var(--line);border-radius:6px;padding:2px 9px}
 .project .btns{margin-top:auto;padding-top:6px}
 
+/* more github banner */
+.more-github{
+  margin-top:28px;
+  padding:22px 26px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:4px solid var(--amber);
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.more-github h3{font-size:19px;margin-bottom:4px}
+.more-github p{margin:0;color:var(--muted);font-size:15.5px;max-width:64ch}
+.more-github .btn{white-space:nowrap;cursor:pointer}
+
 /* contact */
 form{display:grid;gap:14px;max-width:620px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -127,6 +144,12 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
 .modal-close:hover{border-color:var(--teal);color:var(--teal)}
 .modal p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
 .tree{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);overflow-x:auto;margin:0}
+.arch-list{display:grid;gap:10px;margin-top:8px}
+.arch-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.arch-item strong{display:block;font-size:15.5px}
+.arch-item span{display:block;font-size:13.5px;color:var(--muted)}
+.arch-item a{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;white-space:nowrap}
+.arch-item a:hover{text-decoration:underline}
 
 /* responsive */
 @media (max-width:860px){
@@ -148,6 +171,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
   .hero h1{font-size:30px}
   .hero .role{font-size:16px}
   .hero p.lead{font-size:16px;margin-bottom:24px}
+  .more-github{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -193,8 +217,8 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
         <p class="lead az">Flutter ilə iOS və Android üçün sürətli, səliqəli tətbiqlər hazırlayıram. Firebase və REST API ilə işləyir, kodu Clean Architecture və BLoC ilə strukturlaşdırıram. Startap mühitində işləmişəm, real istifadəçi üçün UI qurmuşam və indi komandaya qoşulub öyrənməyə, böyüməyə hazıram.</p>
         <p class="lead en">I build fast, clean iOS and Android apps with Flutter. I work with Firebase and REST APIs and structure code with Clean Architecture and BLoC. I have worked in startup environments, built UI for real users, and I am ready to join a team, learn and grow.</p>
         <div class="btns">
-         <a class="btn az" href="Xatun_Abdullayeva_CV_AZ.pdf" download>CV yüklə</a>
-<a class="btn en" href="Xatun_Abdullayeva_CV_EN.pdf" download>Download CV</a>
+          <a class="btn az" href="Xatun_Abdullayeva_CV_AZ.pdf" download>CV yüklə</a>
+          <a class="btn en" href="Xatun_Abdullayeva_CV_EN.pdf" download>Download CV</a>
           <a class="btn alt" href="#contact"><span class="az">Əlaqə saxla</span><span class="en">Get in touch</span></a>
         </div>
       </div>
@@ -231,16 +255,24 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
       <div class="rows">
         <div>
           <h3><span class="az">Startap layihələri</span><span class="en">Startup projects</span></h3>
-          <!-- Burada startapın adını, rolunu və tarixləri əlavə et / Add the startup name, your role and dates here -->
-          <p><span class="az">Startap komandalarında iştirak etmişəm və mobil tətbiq üzərində komanda ilə işləmişəm.</span><span class="en">I have taken part in startup teams and worked with a team on mobile apps.</span></p>
+          <p>
+            <span class="az">Startap komandalarında mobil tətbiq hazırlığı üzrə işləmiş, komanda ilə birlikdə funksionallıqların qurulması və tətbiqin inkişafında iştirak etmişəm.</span>
+            <span class="en">Worked in startup teams on mobile app development, collaborating on feature implementation and product growth.</span>
+          </p>
         </div>
         <div>
           <h3><span class="az">UI hazırlanması</span><span class="en">UI development</span></h3>
-          <p><span class="az">Real müştəri layihələri üçün hazır dizaynlar əsasında Flutter-də səliqəli, adaptiv və yüksək performanslı mobil interfeyslər hazırlamışam.</span><span class="en">Built clean, responsive, and high-performance mobile interfaces in Flutter from design mockups for real client projects.</span></p>
+          <p>
+            <span class="az">Real müştəri layihələri üçün hazır dizaynlar əsasında Flutter-də səliqəli, adaptiv və yüksək performanslı mobil interfeyslər hazırlamışam.</span>
+            <span class="en">Built clean, responsive, and high-performance mobile interfaces in Flutter from design mockups for real client projects.</span>
+          </p>
         </div>
         <div>
           <h3><span class="az">Təhsil</span><span class="en">Education</span></h3>
-          <p><span class="az">Flutter və React Native üzrə kursları bitirmişəm.</span><span class="en">Completed courses in Flutter and React Native.</span></p>
+          <p>
+            <span class="az">Flutter və React Native üzrə kursları tamamlayaraq mobil proqramlaşdırma üzrə baza biliklərimi möhkəmləndirmişəm.</span>
+            <span class="en">Completed courses and training programs in Flutter and React Native, strengthening core mobile development fundamentals.</span>
+          </p>
         </div>
       </div>
     </div>
@@ -319,7 +351,24 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
           </div>
         </article>
 
-           </div>
+      </div>
+
+      <div class="more-github">
+        <div>
+          <h3>
+            <span class="az">Digər UI və mini-layihələr</span>
+            <span class="en">More UI &amp; Mini-Projects</span>
+          </h3>
+          <p>
+            <span class="az">Komponent əsaslı ekranlar, API inteqrasiyaları və təcrübə məqsədli digər Flutter UI işlərimin GitHub repozitoriyalarına buradan keçid edə bilərsiniz.</span>
+            <span class="en">Browse and open GitHub repositories for component-based screens, API integrations, and mini Flutter UI projects.</span>
+          </p>
+        </div>
+        <button type="button" class="btn alt sm" data-arch="mini-uis">
+          <span class="az">Siyahını aç</span>
+          <span class="en">Open list</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -361,6 +410,15 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
 
 <script>
 (function(){
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  window.addEventListener("load", function () {
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+  });
+
   var title="Xatun Abdullayeva | Mobile Developer (Flutter, React Native)";
   function setLang(l){
     document.documentElement.lang=l;
@@ -379,7 +437,8 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
 
   var archData={
     paygenix:{
-      title:"Paygenix — Architecture",
+      type:"tree",
+      title:{az:"Paygenix — Arxitektura",en:"Paygenix — Architecture"},
       az:"Mənbə kodu məxfidir (private repo). Tətbiqin qovluq və arxitektura strukturu:",
       en:"Source code is private. Folder and architecture structure of the app:",
       tree:[
@@ -398,7 +457,8 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
       ].join("\n")
     },
     talkmart:{
-      title:"TalkMart — Architecture",
+      type:"tree",
+      title:{az:"TalkMart — Arxitektura",en:"TalkMart — Architecture"},
       az:"Mənbə kodu məxfidir (private repo). Tətbiqin qovluq və arxitektura strukturu:",
       en:"Source code is private. Folder and architecture structure of the app:",
       tree:[
@@ -415,6 +475,30 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
         "├── app.dart",
         "└── main.dart"
       ].join("\n")
+    },
+    "mini-uis":{
+      type:"list",
+      title:{az:"Digər UI Layihələri",en:"Other UI Projects"},
+      az:"Aşağıdakı seçimlərdən istədiyin işin GitHub repozitoriyasına keçid edə bilərsən:",
+      en:"Open any project below to view its repository on GitHub:",
+      linkText:{az:"GitHub-a get →",en:"Go to GitHub →"},
+      items:[
+        {
+          name:"Movie App UI",
+          desc:{az:"List və Grid görünüş keçidli film ekranları",en:"Movie screens with list and grid layout toggle"},
+          url:"https://github.com/XatunDev/REPO_ADI_MOVIE"
+        },
+        {
+          name:"E-Commerce UI",
+          desc:{az:"Məhsul kataloqu, detal səhifəsi və səbət ekranı",en:"Product catalog, detail view, and shopping cart UI"},
+          url:"https://github.com/XatunDev/REPO_ADI_SHOP"
+        },
+        {
+          name:"BMI Calculator UI",
+          desc:{az:"İnteraktiv input və nəticə ekranı",en:"Interactive input and classification result screen"},
+          url:"https://github.com/XatunDev/REPO_ADI_BMI"
+        }
+      ]
     }
   };
 
@@ -423,15 +507,51 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
   var archNote=document.getElementById("archNote");
   var archTree=document.getElementById("archTree");
 
+  var archList=document.createElement("div");
+  archList.className="arch-list";
+  archTree.parentNode.insertBefore(archList,archTree.nextSibling);
+
   document.querySelectorAll("[data-arch]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var key=btn.getAttribute("data-arch");
       var item=archData[key];
       if(!item)return;
       var curLang=document.documentElement.lang==="en"?"en":"az";
-      archTitle.textContent=item.title;
+      archTitle.textContent=typeof item.title==="string"?item.title:item.title[curLang];
       archNote.textContent=item[curLang];
-      archTree.textContent=item.tree;
+
+      if(item.type==="list"){
+        archTree.style.display="none";
+        archList.style.display="grid";
+        archList.innerHTML="";
+        item.items.forEach(function(p){
+          var row=document.createElement("div");
+          row.className="arch-item";
+
+          var info=document.createElement("div");
+          var strong=document.createElement("strong");
+          strong.textContent=p.name;
+          var desc=document.createElement("span");
+          desc.textContent=p.desc[curLang];
+          info.appendChild(strong);
+          info.appendChild(desc);
+
+          var link=document.createElement("a");
+          link.href=p.url;
+          link.target="_blank";
+          link.rel="noopener";
+          link.textContent=item.linkText[curLang];
+
+          row.appendChild(info);
+          row.appendChild(link);
+          archList.appendChild(row);
+        });
+      }else{
+        archList.style.display="none";
+        archTree.style.display="block";
+        archTree.textContent=item.tree;
+      }
+
       modal.classList.add("open");
     });
   });
